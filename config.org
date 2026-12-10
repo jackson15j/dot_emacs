@@ -4511,10 +4511,11 @@ Update old tags on config change with: ~M-x elfeed-apply-hooks-now~.
   (use-package elfeed-autotag
     :after (elfeed elfeed-org elfeed-protocol)
     :init
-    (setq elfeed-autotag-files '("~/org/personal/elfeed.org"))
     (elfeed-autotag)
     :ensure t
     :defer t
+    :custom
+    (elfeed-autotag-files '("~/org/personal/elfeed.org"))
     )
 #+END_SRC
 ** [[https://github.com/karthink/elfeed-tube][elfeed-tube]]:
