@@ -3962,7 +3962,7 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
         )
     :hook (
            (python-ts-mode . cas/python-config)
-           ((python-mode python-ts-mode) . eglot-ensure)
+           ((python-mode python-ts-mode) . eglot-ensure)  ;; FIXME: Why is `eglot-ensure` only the `python-ts-mode-hook` variable??
            (python-base-mode . (lambda () (add-hook 'after-save-hook 'eglot-format nil t)))
            )
     :config
