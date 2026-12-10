@@ -3922,15 +3922,14 @@ Historical Links:
 - http://www.saltycrane.com/blog/2010/05/my-emacs-python-environment/.
 
 *** python (~python-mode~):
-NOTE: This still requires running: ~M-x eglot~ and then picking the python LSP
-server (suggest: =pyright-langserver=).
+Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
 
 #+BEGIN_SRC emacs-lisp
   (use-package python
-    :ensure-system-package ((python3 . python) (pyright))
+    :ensure-system-package ((python3 . python) (ruff))  ;; (pyright)
     :after eglot
     :ensure t
-    :functions flycheck-mode
+    ;; :functions flycheck-mode
     :preface
     (defun cas/python-config ()
         "Python additional config."
@@ -3947,23 +3946,25 @@ server (suggest: =pyright-langserver=).
      ;; See: https://github.com/renzmann/treesit-auto#keep-track-of-your-hooks
      python-ts-mode-hook python-mode-hook
      )
+    (add-to-list 'eglot-server-programs
+               '(python-base-mode . ("ruff" "server")))
     )
 #+END_SRC
 *** Linters:
-**** [[https://github.com/pythonic-emacs/blacken][blacken]]:
+**** [[https://github.com/pythonic-emacs/blacken][blacken]] (disabled):
 Uses [[https://github.com/psf/black][Github: psf/black]] to reformat python buffer on save.
 
-#+BEGIN_SRC emacs-lisp
-  (use-package blacken
-    :ensure t
-    :hook (python-mode . blacken-mode)
-    ;; :init
-    ;; NOTE: Commented out below line due to currently working on projects that
-    ;; require `black` but have no: `[tool.black]` in the `pyproject.toml` file.
-    ;; (setq blacken-only-if-project-is-blackened t)
-    )
-#+END_SRC
-**** [[https://github.com/pythonic-emacs/isortify][isortify]]:
+# #+BEGIN_SRC emacs-lisp
+#   (use-package blacken
+#     :ensure t
+#     :hook (python-mode . blacken-mode)
+#     ;; :init
+#     ;; NOTE: Commented out below line due to currently working on projects that
+#     ;; require `black` but have no: `[tool.black]` in the `pyproject.toml` file.
+#     ;; (setq blacken-only-if-project-is-blackened t)
+#     )
+# #+END_SRC
+**** [[https://github.com/pythonic-emacs/isortify][isortify]] (disabled):
 Calls [[https://pycqa.github.io/isort/][isort]] to sort imports.
 
 TODO: figure out why this is cause code to be eaten from the top of the file on
@@ -3976,19 +3977,19 @@ save.
   ;;   :hook (python-mode . isortify-mode)
   ;;   )
 #+END_SRC
-**** [[https://github.com/erickgnavar/flymake-ruff][flymake-ruff]]:
+**** [[https://github.com/erickgnavar/flymake-ruff][flymake-ruff]] (disabled):
 Mentioned as the [[https://beta.ruff.rs/docs/editor-integrations/#emacs-unofficial][Emacs Ruff integration]].
 FIXME: bound to only python buffers (with =ruff= installed??).
-#+BEGIN_SRC emacs-lisp
-  (use-package flymake-ruff
-    :ensure-system-package ((ruff))
-    :ensure t
-    :hook (eglot-managed-mode . flymake-ruff-load)
-    :custom
-    ;; https://github.com/renzmann/.emacs.d/blob/emacs-29/README.org#python
-    (python-check-command "ruff")
-    )
-#+END_SRC
+# #+BEGIN_SRC emacs-lisp
+#   (use-package flymake-ruff
+#     :ensure-system-package ((ruff))
+#     :ensure t
+#     :hook (eglot-managed-mode . flymake-ruff-load)
+#     :custom
+#     ;; https://github.com/renzmann/.emacs.d/blob/emacs-29/README.org#python
+#     (python-check-command "ruff")
+#     )
+# #+END_SRC
 **** pyright:
 ***** [[https://github.com/renzmann/.emacs.d#pyright-error-links-in-compilation][Pyright error links in *compilation*]]:
 #+BEGIN_SRC emacs-lisp
@@ -3998,7 +3999,7 @@ FIXME: bound to only python buffers (with =ruff= installed??).
     (add-to-list 'compilation-error-regexp-alist 'pyright))
 #+END_SRC
 *** Package Management:
-**** conda:
+**** conda (disabled):
 #+BEGIN_SRC emacs-lisp
   ;; FIXME: auto activation blows up when a file has no conda env associated to it.
   ;;
@@ -4099,7 +4100,7 @@ happy).
       (message (concat "Configured `" out-file "` to use environment `" venv-dir))))
 #+END_SRC
 
-**** [[https://github.com/pwalsh/pipenv.el][pipenv]]:
+**** [[https://github.com/pwalsh/pipenv.el][pipenv]] (disabled):
 The replacement to ~virtualenv~. Do ~C-cC-pa~ or ~M-x pipenv-activate~ to start
 a projects pipenv.
 
