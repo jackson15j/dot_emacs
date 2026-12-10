@@ -469,21 +469,20 @@ Doesn't appear when flymake is started by =eglot= in a mode that has an lsp.
 Auto save all open files in current session and reload on startup.
 #+BEGIN_SRC emacs-lisp
   (use-package desktop
-    :ensure t
     :defer t
     :init (desktop-save-mode)
+    :custom
+    ;; Don't autosave desktops, it's too expensive.  Desktops aren't
+    ;; that precious, and Emacs will save the desktop on exit anyway.
+    (desktop-restore-eager t)
+    (desktop-load-locked-desktop t)
+    (desktop-auto-save-timeout nil)
+    (desktop-path '("~/"))
+    (desktop-dirname "~/")
     :config
-    (progn
-      ;; Don't autosave desktops, it's too expensive.  Desktops aren't
-      ;; that precious, and Emacs will save the desktop on exit anyway.
-      (setq
-       desktop-restore-eager t
-       desktop-load-locked-desktop t
-       desktop-auto-save-timeout nil
-       desktop-path '("~/")
-       desktop-dirname "~/")
-      (dolist (mode '(magit-mode git-commit-mode))
-        (add-to-list 'desktop-modes-not-to-save mode))))
+    (dolist (mode '(magit-mode git-commit-mode))
+      (add-to-list 'desktop-modes-not-to-save mode))
+    )
 #+END_SRC
 *** display-line-numbers:
 Use the C-based line numbers instead of the slower lisp (`linum`).
