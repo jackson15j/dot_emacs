@@ -599,6 +599,16 @@ smart-mode-line.
 Don't load outdated byte code.
 #+BEGIN_SRC emacs-lisp
   (setq load-prefer-newer t)
+  ;; https://github.com/caldwell/build-emacs/issues/158 - ⁨native-comp
+  ;; fails on macOS 27 (or maybe Xcode 27) which totally breaks emacs⁩
+  ;; #158
+  ;;
+  ;; gcc (in libgccjit) takes the sysctl release major number (23) and
+  ;; subtracts 9 to get the os release (14). In macOS 27, the numbers
+  ;; are the same. ie. 27-9=18 != 27. ie. `clang: error: invalid version
+  ;; number in '-mmacosx-version-min=18.0'`.
+  (require 'comp)
+  (setq native-comp-driver-options (cons "-mmacosx-version-min=11" native-comp-driver-options))
 #+END_SRC
 
 [[https://stackoverflow.com/questions/1217180/how-do-i-byte-compile-everything-in-my-emacs-d-directory][SO: How do I byte compile everything?]]
