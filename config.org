@@ -3201,9 +3201,12 @@ Requires ~go~, ~gopls~ & ~delve~ to be installed. See:
 Also see: [[https://github.com/dominikh/go-mode.el/issues/396][Add optional support for tree-sitter #396]], which is tracking issues
 with supporting the new =go-ts-mode=.
 
+TODO: [[https://github.com/nametake/golangci-lint-langserver][golangci-lint-langserver]] lsp for projects with:
+[[https://golangci-lint.run/docs/welcome/integrations/#lsp-server][golangci-lint]]. Use rassumfrassum + eglot to multiplex with =gopls=.
+
 #+BEGIN_SRC emacs-lisp
   (use-package go-mode
-    :ensure-system-package ((go) (gopls) (dlv . delve))
+    :ensure-system-package ((go) (gopls) (dlv . delve))  ;; (golangci-lint-langserver)
     :ensure t
     :custom
     (go-ts-mode-indent-offset 4)
@@ -3224,6 +3227,13 @@ with supporting the new =go-ts-mode=.
            ((go-mode go-ts-mode) . cas/go-config)
            ((go-mode go-ts-mode) . eglot-ensure)
        )
+    ;; FIXME: Get golangci-lint-langserver working.
+    ;;
+    ;; :config
+    ;; (with-eval-after-load 'eglot
+    ;;   (add-to-list 'eglot-server-programs
+    ;;              '(go-mode . ("rass" "--" "gopls" "--" "golangci-lint-langserver")))
+    ;;   )
     )
 #+END_SRC
 *** [[https://github.com/benma/go-dlv.el/][go-dlv]]:
