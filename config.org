@@ -476,9 +476,11 @@ Auto save all open files in current session and reload on startup.
     :defer t
     :init (desktop-save-mode)
     :custom
+    ;; Eager gets me up quickly, but doesn't restore tab-bar's.
+    ;; Trying disabled now that treesit-auto is disabled (huge timesync!)
+    (desktop-restore-eager nil)
     ;; Don't autosave desktops, it's too expensive.  Desktops aren't
     ;; that precious, and Emacs will save the desktop on exit anyway.
-    (desktop-restore-eager t)
     (desktop-load-locked-desktop t)
     (desktop-auto-save-timeout nil)
     (desktop-path '("~/"))
