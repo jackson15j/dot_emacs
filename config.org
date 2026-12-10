@@ -3961,9 +3961,9 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
                  "pytest"))
         )
     :hook (
-           (python-base-mode . (lambda () (add-hook 'after-save-hook 'eglot-format nil t)))
            (python-base-mode . cas/python-config)
            (python-base-mode . eglot-ensure)
+           (python-base-mode . (lambda () (add-hook 'before-save-hook 'eglot-format nil t)))
            )
     :config
     (with-eval-after-load 'eglot
