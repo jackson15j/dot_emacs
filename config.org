@@ -100,7 +100,7 @@ By default, Esup will profile ~user-init-file~. To profile a custom file, call
   (use-package dired
     :custom
     (dired-async-mode t)
-    (dired-listing-switches "-alFh")
+    (dired-listing-switches "-alFh")  ;; http://pragmaticemacs.com/emacs/dired-human-readable-sizes-and-sort-by-size/
     (dired-dwim-target t)  ;; Guess target for operations.
     )
 #+END_SRC
@@ -859,9 +859,6 @@ Automatically install tree-sitter grammars.
   ; (display-time)  ;; Time in modeline. Un-comment to enable.
   (display-battery-mode t)  ;; Battery in modeline. Un-comment to enable.
   (setq large-file-warning-threshold (* 1024 1024 1024))  ;; large files shouting from 1GB.
-
-  ;; http://pragmaticemacs.com/emacs/dired-human-readable-sizes-and-sort-by-size/
-  (setq dired-listing-switches "-alh")
 #+END_SRC
 
 ** [[https://www.emacswiki.org/emacs/WindMove][windmove]]:
