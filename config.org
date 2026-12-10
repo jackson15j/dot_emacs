@@ -3531,9 +3531,11 @@ for years, but moving back to using emacs built-ins.
       (set-face-attribute 'flycheck-error-list-checker-name nil :inherit 'italic)
     )
     :diminish flycheck-mode)
-  (flycheck-mode flycheck-mode-line) ; Flycheck status
-  '(flycheck-error-list-column-number ((t (:inherit font-lock-constant-face :background "blue"))))
-  '(flycheck-warning ((t (:background "DarkBlue" :underline (:color "DarkOrange" :style wave)))))
+  ;; FIXME: If adding these back in, they should be with the use-package block
+  ;;
+  ;; (flycheck-mode flycheck-mode-line) ; Flycheck status
+  ;; '(flycheck-error-list-column-number ((t (:inherit font-lock-constant-face :background "blue"))))
+  ;; '(flycheck-warning ((t (:background "DarkBlue" :underline (:color "DarkOrange" :style wave)))))
 
 
   ;; ;; Chain modes after `lsp`.
