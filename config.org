@@ -3198,7 +3198,6 @@ with supporting the new =go-ts-mode=.
   (use-package go-mode
     :ensure-system-package ((go) (gopls) (dlv . delve))
     :ensure t
-    :after eglot
     :functions flycheck-mode
     :preface
     (defun cas/go-config ()
@@ -3950,7 +3949,6 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
 #+BEGIN_SRC emacs-lisp
   (use-package python
     :ensure-system-package ((python3 . python) (ruff))  ;; (pyright)
-    :after eglot
     :ensure t
     ;; :functions flycheck-mode
     :preface
