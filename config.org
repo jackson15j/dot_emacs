@@ -864,6 +864,16 @@ Builtin method of moving between windows with (default) ~Shift+<arrow>~. See:
     :config (windmove-default-keybindings)
     )
 #+END_SRC
+* Un-pulled required dependencies:
+Seeing multiple 3rd party packages (=crfs=, =company=, =treemacs=,
+=lsp-mode=) blowing up on this missing =posframe= requirement.
+
+#+BEGIN_SRC emacs-lisp
+  (use-package posframe
+    :ensure t
+    )
+#+END_SRC
+
 * Custom Functions:
 ** go to column:
 #+BEGIN_SRC emacs-lisp
@@ -3580,16 +3590,6 @@ interacting with LSP Servers in emacs.
 
 - https://github.com/emacs-lsp/lsp-mode
 - https://emacs-lsp.github.io/lsp-mode
-
-** LSP dependencies:
-Seeing LSP and other packages blowing up on this missing requirement.
-
-#+BEGIN_SRC emacs-lisp
-  (use-package posframe
-    :ensure t
-    :defer t
-    )
-#+END_SRC
 
 NOTE: Dropped for =eglot=, since it is now feature rich.
 *** LSP core:
