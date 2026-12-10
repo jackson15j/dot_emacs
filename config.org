@@ -482,6 +482,10 @@ Auto save all open files in current session and reload on startup.
     :config
     (dolist (mode '(magit-mode git-commit-mode))
       (add-to-list 'desktop-modes-not-to-save mode))
+    ;; Don't save flymake/eglot minor modes. The language modes will
+    ;; start eglot then flymake in the correct order on file load.
+    (dolist (mode '(flymake-mode eglot--managed-mode))
+      (add-to-list 'desktop-minor-mode-table (list mode nil)))
     )
 #+END_SRC
 *** display-line-numbers:
