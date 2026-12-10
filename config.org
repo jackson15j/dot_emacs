@@ -3359,7 +3359,6 @@ See: InnoSetup mode: https://jrsoftware.org/isinfo.php
   :defer t
   :init
   (add-hook 'java-mode-hook #'meghanada-mode)
-  (add-hook 'java-mode-hook 'flycheck-mode)
   (add-hook 'java-mode-hook 'my/programming-defaults-config)
   ;; Java warnings stop compilation scrolling, so let's always scroll.
   (add-hook 'java-mode-hook (lambda() compilation-scroll-output t))
@@ -3498,13 +3497,14 @@ Signing is supported for HMAC only.
     :ensure t)
 #+END_SRC
 ** linting:
-*** flycheck:
+*** flycheck (disabled):
 Setup Flycheck (Code checking on the fly (replaces flymake)). Used to run this
 for years, but moving back to using emacs built-ins.
 
 #+BEGIN_SRC emacs-lisp
   (use-package flycheck                   ; On-the-fly syntax checking
-    :ensure t
+    ; :ensure t
+    :disabled
     :defer t
     :bind (:map flycheck-mode-map
            ("C-c e" . list-flycheck-errors)
