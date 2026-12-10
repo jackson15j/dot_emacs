@@ -3951,11 +3951,11 @@ Historical Links:
 - http://www.saltycrane.com/blog/2010/05/my-emacs-python-environment/.
 
 *** python (~python-mode~):
-Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
+Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] for linting and [[https://docs.astral.sh/ty/editors/#emacs][ty]] for completions via eglot.
 
 #+BEGIN_SRC emacs-lisp
   (use-package python
-    :ensure-system-package ((python3 . python) (ruff))  ;; (pyright)
+    :ensure-system-package ((python3 . python) (ruff) (ty))
     :ensure t
     :preface
     (defun cas/python-config ()
@@ -3972,7 +3972,8 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
     :config
     (with-eval-after-load 'eglot
       (add-to-list 'eglot-server-programs
-                 '(python-base-mode . ("ruff" "server"))))
+                 '(python-base-mode . ("rass" "--" "ty" "server" "--" "ruff" "server")))
+      )
     )
 #+END_SRC
 *** Linters:
