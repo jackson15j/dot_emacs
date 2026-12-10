@@ -1401,6 +1401,9 @@ gh-cli token #544]].
     (add-to-list 'magit-section-initial-visibility-alist '(pullreqs . show))
     (add-to-list 'magit-section-initial-visibility-alist '(discussions . show))
     (add-to-list 'forge-alist '("github.com-work" "api.github.com" "github.com" forge-github-repository))  ;; .ssh/config - git@github.com-work/<org>/<repo>.git
+   '(forge-status-buffer-default-topic-filters
+     #s(forge--topics-spec topic nil open nil nil nil nil nil nil nil nil
+                           nil nil nil newest 200 nil))
     )
     #+END_SRC
 *** =gh cli= as =auth-source= when Org Policy prevents PAT's:
