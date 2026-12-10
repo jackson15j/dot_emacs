@@ -137,18 +137,22 @@ alternative to the external,feature-rich package: [[*LSP (Language Server Protoc
 NOTE: Currently transitioning over to ~eglot~ from: ~lsp-mode~, as part of
 trying to slim down config and use more built-ins.
 
+Following eglot docs for: [[https://github.com/joaotavora/rassumfrassum][rassumfrassum - LSP Multiplexer]].
+NOTE: Not in brew. pip only.
+Added to rc file: ~export PATH="$PATH:$HOME/Library/Python/<version>/bin"~
+
 #+BEGIN_SRC emacs-lisp
   (use-package eglot
-    ;; TODO: Raise bug about how this `:after` call breaks `eglot` automatically
-    ;; running.
-    ;; :after (company-mode)
     :hook (
            (eglot-mode . global-company-mode)
            ;; NOTE: `prog-mode` covers too many non-lsp modes. Tired of constant
            ;; errors, so going back to explicitly enabling eglot on each mode!
            ;; (prog-mode . eglot-ensure)
            )
-    :ensure t)
+    :ensure t
+    ;; Global install of rass
+    :ensure-system-package ((rass . "pip3 install --user --break-system-packages rassumfrassum"))
+    )
 #+END_SRC
 *** [[https://github.com/joaotavora/breadcrumb][breadcrumb]]:
 Breadcrumb is a mode that fell out of the wish for eglot Users to have the same
