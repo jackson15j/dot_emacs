@@ -3953,7 +3953,6 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
   (use-package python
     :ensure-system-package ((python3 . python) (ruff))  ;; (pyright)
     :ensure t
-    ;; :functions flycheck-mode
     :preface
     (defun cas/python-config ()
         "Python additional config."
@@ -3962,17 +3961,14 @@ Trying [[https://docs.astral.sh/ruff/editors/setup/#emacs][ruff]] via eglot.
                  "pytest"))
         )
     :hook (
-           (python-ts-mode . cas/python-config)
-           ((python-mode python-ts-mode) . eglot-ensure)  ;; FIXME: Why is `eglot-ensure` only the `python-ts-mode-hook` variable??
            (python-base-mode . (lambda () (add-hook 'after-save-hook 'eglot-format nil t)))
+           (python-base-mode . cas/python-config)
+           (python-base-mode . eglot-ensure)
            )
     :config
-    (setq
-     ;; See: https://github.com/renzmann/treesit-auto#keep-track-of-your-hooks
-     python-ts-mode-hook python-mode-hook
-     )
-    (add-to-list 'eglot-server-programs
-               '(python-base-mode . ("ruff" "server")))
+    (with-eval-after-load 'eglot
+      (add-to-list 'eglot-server-programs
+                 '(python-base-mode . ("ruff" "server"))))
     )
 #+END_SRC
 *** Linters:
