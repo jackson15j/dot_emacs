@@ -2880,11 +2880,14 @@ TODO: switch over to eglot!
 #+END_SRC
 
 ** debugging:
-*** DAP (lsp-mode):
+*** DAP (lsp-mode) (disabled):
+Note: Dropped for =dape=.
+
 #+BEGIN_SRC emacs-lisp
   (use-package dap-mode
     :if (not (eq system-type 'windows-nt))  ;; FIXME: (void-function dap-ui-mode)
-    :ensure t
+    ; :ensure t
+    :disabled
     :defer t
     :after (lsp hydra)
     :bind (
@@ -2909,15 +2912,18 @@ TODO: switch over to eglot!
     (add-hook 'dap-stopped-hook
               (lambda (arg) (call-interactively #'dap-hydra)))
     )
+  ;; FIXME: if resurrecting, move into the above use-package block.
+  ;;
   ;; (use-package dap-LANGUAGE) to load the dap adapter for your language
-  (with-eval-after-load 'dap-faces
-    (unless (display-graphic-p)
-      (set-face-background 'dap-ui-marker-face "color-166") ; An orange background for the line to execute
-      (set-face-attribute 'dap-ui-marker-face nil :inherit nil) ; Do not inherit other styles
-      (set-face-background 'dap-ui-pending-breakpoint-face "blue") ; Blue background for breakpoints line
-      (set-face-attribute 'dap-ui-verified-breakpoint-face nil :inherit 'dap-ui-pending-breakpoint-face)
-      )
-    )
+  ;;
+  ;; (with-eval-after-load 'dap-faces
+  ;;   (unless (display-graphic-p)
+  ;;     (set-face-background 'dap-ui-marker-face "color-166") ; An orange background for the line to execute
+  ;;     (set-face-attribute 'dap-ui-marker-face nil :inherit nil) ; Do not inherit other styles
+  ;;     (set-face-background 'dap-ui-pending-breakpoint-face "blue") ; Blue background for breakpoints line
+  ;;     (set-face-attribute 'dap-ui-verified-breakpoint-face nil :inherit 'dap-ui-pending-breakpoint-face)
+  ;;     )
+  ;;   )
 #+END_SRC
 *** [[https://github.com/svaante/dape][Dape]] (Debug Adapter Protocol) for Emacs:
 Alternative to =dap-mode= that uses all built-ins to interact with
@@ -3568,7 +3574,7 @@ Log file highlighting
   '(log4j-font-lock-warn-face ((t (:foreground "orange"))))
 #+END_SRC
 
-** LSP (Language Server Protocol):
+** LSP (Language Server Protocol) (disabled):
 ~lsp-mode~ is the external, feature-rich version of: [[*\[\[https://joaotavora.github.io/eglot/\]\[eglot\]\]:][eglot]] (built-in), for
 interacting with LSP Servers in emacs.
 
@@ -3585,6 +3591,7 @@ Seeing LSP and other packages blowing up on this missing requirement.
     )
 #+END_SRC
 
+NOTE: Dropped for =eglot=, since it is now feature rich.
 *** LSP core:
 #+BEGIN_SRC emacs-lisp
   ;; set prefix for lsp-command-keymap (few alternatives - "C-l", "C-c l")
@@ -3592,7 +3599,8 @@ Seeing LSP and other packages blowing up on this missing requirement.
 
 
   (use-package lsp-mode
-    :ensure t
+    ; :ensure t
+    :disabled
     :defer t
     :hook (;; replace XXX-mode with concrete major-mode(e. g. python-mode)
 
@@ -3618,7 +3626,8 @@ Seeing LSP and other packages blowing up on this missing requirement.
 #+BEGIN_SRC emacs-lisp
   (use-package lsp-ui
     ;; https://github.com/emacs-lsp/lsp-ui
-    :ensure t
+    ; :ensure t
+    :disabled
     :defer t
     :after (lsp)
     :commands (
@@ -3639,7 +3648,9 @@ Seeing LSP and other packages blowing up on this missing requirement.
 *** LSP Treemacs:
 #+BEGIN_SRC emacs-lisp
   (use-package lsp-treemacs
-    :after (lsp))
+    :after (lsp)
+    :disabled
+    )
 #+END_SRC
 *** LSP Python Extensions:
 **** [[https://github.com/fredcamps/lsp-jedi][lsp-jedi]]:
