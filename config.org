@@ -350,6 +350,29 @@ TODO:
   (setq shr-external-rendering-functions
         '((pre . eww-tag-pre)))
 #+END_SRC
+** fonts:
+TODO: I like Atkinsson Hyperlegible Next in eink, but mono-space is
+too wide versus the default monospace font.
+
+# #+BEGIN_SRC emacs-lisp
+#   (use-package tab-bar  ;; need a core mode to apply this against. No `frame` mode.
+#     :ensure t
+#     :ensure-system-package (
+#                             ; FIXME: why does the concat blow up here, when I'm trying to abstract home path??
+#                             ; ((concat (expand-file-name gnus-home-directory) "Library/Fonts/AtkinsonHyperlegibleMono[wght].ttf") . font-atkinson-hyperlegible-mono)
+#                             ; ((concat (expand-file-name gnus-home-directory) "Library/Fonts/AtkinsonHyperlegibleNext[wght].ttf") . font-atkinson-hyperlegible-next)
+#                             ("/Users/craigastill/Library/Fonts/AtkinsonHyperlegibleMono[wght].ttf" . font-atkinson-hyperlegible-mono)
+#                             ("/Users/craigastill/Library/Fonts/AtkinsonHyperlegibleNext[wght].ttf" . font-atkinson-hyperlegible-next)
+#                        ; (font-atkinson-hyperlegible-mono)
+#                             ; (font-atkinson-hyperlegible-next)
+#                             )
+#     :config
+#     ; (add-to-list 'default-frame-alist
+#     ;              '(font . "Atkinson Hyperlegible Mono-12"))
+#     ;; (set-frame-font "-*-Menlo-regular-normal-normal-*-12-*-*-*-m-0-iso10646-1")  ; Default
+#     (set-frame-font "-*-Atkinson Hyperlegible Next-regular-normal-normal-*-*-*-*-*-p-0-iso10646-1")
+#     )
+# #+END_SRC
 ** flymake:
 *FIXME:* flymake: temp disable due to noise from legacy init mode:
 =(error "Can’t find a suitable init function")=.
