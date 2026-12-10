@@ -3198,12 +3198,12 @@ with supporting the new =go-ts-mode=.
   (use-package go-mode
     :ensure-system-package ((go) (gopls) (dlv . delve))
     :ensure t
-    :functions flycheck-mode
+    :custom
+    (go-ts-mode-indent-offset 4)
     :preface
     (defun cas/go-config ()
       "Tame tab indenting for go mode."
       (setq tab-width 4)
-      (setq go-ts-mode-indent-offset 4)
       (setq indent-tabs-mode t)
       (add-hook 'before-save-hook #'eglot-format-buffer -10 t)
       (add-hook 'before-save-hook #'gofmt-before-save)
