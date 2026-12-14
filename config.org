@@ -1481,9 +1481,15 @@ Requires: =git config --global/--local github.user <username>=
                                               &key backend type host user
                                               &allow-other-keys)
       (cl-assert (or (null type) (eq type (oref backend type))))
+      ;; NOTE: Edit the list for any package (=:auth=) that uses ghub + expects =login user^package= in =.authinfo=.
+      ;; Test changes:
+      ;; 1. Re-evaluate the auth-source-ghcli-search definition, or restart Emacs.
+      ;; 2. Run M-: (auth-source-forget-all-cached) so any cached failed lookup is cleared.
+      ;; 3. Check the lookup with M-: (auth-source-search :host "api.github.com" :user "USER^PACKAGE"). It should return a plist with :secret.
+
       (when-let* ((hostname (string-remove-prefix "api." (or host "")))
                   (ident (split-string (or user "") "\\^"))
-                  ((equal (cadr ident) "forge"))
+                  ((member (cadr ident) '("forge" "github-review")))
                   (token (auth-source-ghcli--token hostname (car ident))))
         (list (list :host hostname :user (car ident) :secret token))))
 
