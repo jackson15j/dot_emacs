@@ -1530,6 +1530,24 @@ with PR's to do code reviews (comments, diff view, approvals, etc).
     )
 #+END_SRC
 
+** [[https://github.com/charignon/github-review][github-review]]:
+#+BEGIN_SRC emacs-lisp
+  (use-package github-review
+    :ensure t
+    :config
+    ;; FIXME: Was built for ghub 2.0. Upstream ghub is now at 5.4.0. In
+    ;; that release the old ghub-graphql function was moved into a
+    ;; separate ghub-legacy.el. The new API is ghub-query. github-review
+    ;; still does (require 'ghub-graphql), which loads fine but no
+    ;; longer defines the function it calls.
+    ;;
+    ;; TODO: Raise bug. - The new ghub-query takes the same keyword
+    ;; arguments (:auth, :host, :callback, :errorback). A proper
+    ;; upstream fix for github-review would be swapping the call, but
+    ;; loading the legacy shim avoids patching the package.
+    (require 'ghub-legacy)
+    )
+#+END_SRC
 ** [[https://github.com/anegg0/linear-emacs][linear]]:
 - =M-x linear-emacs-list-issues= - pull down current state to local
   org file.
