@@ -2813,7 +2813,24 @@ LSP is the common way to offload completions and look-ups.
 #+END_SRC
 ** C#:
 *** C# Eglot Config:
+NOTE: Add: ~export PATH="$PATH:$HOME/.dotnet/tools"~, to RC file.
+
+NOTE: =dotnet= installed =csharp-ls= doesn't look at brew installed
+dotnet-sdk's: ~export DOTNET_ROOT="$(brew --prefix dotnet)/libexec"~
+
 #+BEGIN_SRC emacs-lisp
+  (use-package csharp-mode
+    :ensure-system-package (csharp-ls . "dotnet tool install --global csharp-ls")
+    :hook (
+           (csharp-mode . eglot-ensure)
+           )
+    :config
+    (with-eval-after-load 'eglot
+      (add-to-list 'eglot-server-programs
+                 '(csharp-mode . ("csharp-ls" "server" "--stdio")))
+      )
+    )
+
   ;; (use-package csharp-mode
   ;;   :ensure t
   ;;   ; :defer t
