@@ -2653,6 +2653,22 @@ removing for: ~tramp-container~.
   )
 #+END_SRC
 
+** bicep:
+Microsoft Azure deployment DSL:
+
+#+BEGIN_SRC emacs-lisp
+  (use-package bicep-ts-mode
+    :ensure t
+    :preface (treesit-install-language-grammar 'bicep)
+    ;; FIXME: Doesn't seem to be running when evaluated.
+    ;; FIXME: Think I need to fix up the lsp calling from eglot.
+    ;; TODO: ensure-eglot.
+    :commands (bicep-install-langserver)
+    :mode ("\\.bicep\\'")
+    ; :vc ( :url "https://github.com/josteink/bicep-ts-mode"
+    ;      :rev :newest)
+    )
+#+END_SRC
 ** Completions:
 Code completions. This can be done with the built-in ~completion-at-point~
 (~C-M-i~), but using ~company-mode~ for a drop down at point.
